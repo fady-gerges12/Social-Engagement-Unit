@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة تحكم العميل – وحدة المشاركة المجتمعية</title>
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="container dashboard-layout">
+    <div class="dashboard-header">
+      <div>
+        <h1>لوحة تحكم العميل</h1>
+        <p id="client-welcome" style="margin:0; color:var(--text-muted);">متابعة طلبات الاستشارة وردود الوحدة</p>
+      </div>
+      <a class="btn btn-accent" href="/consultation.html">تقديم طلب استشارة جديد</a>
+    </div>
+
+    <div id="client-alert"></div>
+
+    <div class="filter-bar">
+      <div class="form-group">
+        <label for="client-status-filter">تصفية حسب الحالة</label>
+        <select id="client-status-filter" class="form-control">
+          <option value="">جميع الحالات</option>
+          <option value="pending">قيد الانتظار</option>
+          <option value="in_progress">قيد المعالجة</option>
+          <option value="replied">تم الرد</option>
+          <option value="closed">مغلق</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="client-requests-list" class="grid">
+      <div class="loading-state">جاري تحميل طلباتك...</div>
+    </div>
+
+    <div id="client-pagination"></div>
+  </main>
+
+  <div id="client-detail-modal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>تفاصيل طلب الاستشارة</h3>
+        <button type="button" id="close-client-modal" class="btn btn-outline btn-sm">إغلاق</button>
+      </div>
+      <div id="client-modal-body"></div>
+    </div>
+  </div>
+
+  <footer id="site-footer"></footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/layout.js"></script>
+  <script src="/js/pagination.js"></script>
+  <script src="/js/client-dashboard.js"></script>
+</body>
+</html>

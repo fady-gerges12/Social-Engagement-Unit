@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة تحكم الإدارة – وحدة المشاركة المجتمعية</title>
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="container dashboard-layout">
+    <div class="dashboard-header">
+      <div>
+        <h1>لوحة تحكم الإدارة</h1>
+        <p style="margin:0; color:var(--text-muted);">إدارة محتوى الموقع، المستخدمين والموظفين، طلبات الاستشارة، وإعدادات الأمان</p>
+      </div>
+    </div>
+
+    <div id="admin-global-alert"></div>
+
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab-btn active" data-tab="tab-requests">طلبات الاستشارة</button>
+      <button type="button" class="tab-btn" data-tab="tab-users">المستخدمون والموظفون</button>
+      <button type="button" class="tab-btn" data-tab="tab-cms-core">المحتوى والخدمات والخطوات</button>
+      <button type="button" class="tab-btn" data-tab="tab-cms-org">الأقسام والفريق وقصص النجاح</button>
+      <button type="button" class="tab-btn" data-tab="tab-contact">بيانات التواصل</button>
+      <button type="button" class="tab-btn" data-tab="tab-password">تغيير كلمة المرور</button>
+    </div>
+
+    <!-- Tab 1: Consultation Requests -->
+    <section id="tab-requests" class="tab-panel active">
+      <form id="admin-requests-filter-form" class="filter-bar">
+        <div class="form-group">
+          <label for="admin-req-status">حالة الطلب</label>
+          <select id="admin-req-status" class="form-control">
+            <option value="">جميع الحالات</option>
+            <option value="pending">قيد الانتظار</option>
+            <option value="in_progress">قيد المعالجة</option>
+            <option value="replied">تم الرد</option>
+            <option value="closed">مغلق</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="admin-req-search">بحث (الشركة أو المجال)</label>
+          <input type="text" id="admin-req-search" class="form-control" placeholder="ابحث باسم الشركة أو المجال...">
+        </div>
+        <div class="action-row">
+          <button type="submit" class="btn btn-primary">تطبيق</button>
+          <button type="button" id="admin-req-reset" class="btn btn-outline">إعادة ضبط</button>
+        </div>
+      </form>
+
+      <div id="admin-requests-list">
+        <div class="loading-state">جاري تحميل الطلبات...</div>
+      </div>
+      <div id="admin-requests-pagination"></div>
+    </section>
+
+    <!-- Tab 2: Users & Create Employee -->
+    <section id="tab-users" class="tab-panel">
+      <div class="split-grid" style="margin-bottom:1.5rem;">
+        <div class="card">
+          <h3>إنشاء حساب موظف جديد</h3>
+          <div id="create-employee-alert"></div>
+          <form id="create-employee-form">
+            <div class="form-group">
+              <label for="emp-name">اسم الموظف</label>
+              <input type="text" id="emp-name" class="form-control" required minlength="2" maxlength="100">
+            </div>
+            <div class="form-group">
+              <label for="emp-email">البريد الإلكتروني</label>
+              <input type="email" id="emp-email" class="form-control ltr" required>
+            </div>
+            <div class="form-group">
+              <label for="emp-password">كلمة المرور</label>
+              <input type="password" id="emp-password" class="form-control ltr" required minlength="8">
+              <span class="form-hint">8 أحرف على الأقل تشمل حرفًا كبيرًا وصغيرًا ورقمًا.</span>
+            </div>
+            <button type="submit" id="create-employee-btn" class="btn btn-primary">إنشاء حساب موظف</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>تصفية المستخدمين</h3>
+          <form id="admin-users-filter-form">
+            <div class="form-group">
+              <label for="admin-user-role">الدور</label>
+              <select id="admin-user-role" class="form-control">
+                <option value="">جميع الأدوار</option>
+                <option value="client">عميل</option>
+                <option value="employee">موظف</option>
+                <option value="admin">مدير النظام</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="admin-user-search">بحث (الاسم أو البريد)</label>
+              <input type="text" id="admin-user-search" class="form-control" placeholder="ابحث بالاسم أو البريد...">
+            </div>
+            <div class="action-row">
+              <button type="submit" class="btn btn-primary">بحث</button>
+              <button type="button" id="admin-user-reset" class="btn btn-outline">إعادة ضبط</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div id="admin-users-list">
+        <div class="loading-state">جاري تحميل المستخدمين...</div>
+      </div>
+      <div id="admin-users-pagination"></div>
+    </section>
+
+    <!-- Tab 3: Site Content, Services, Work Steps -->
+    <section id="tab-cms-core" class="tab-panel">
+      <div class="card" style="margin-bottom:1.5rem;">
+        <h3>إدارة محتوى الصفحة الرئيسية والموقع</h3>
+        <div id="site-content-list">
+          <div class="loading-state">جاري تحميل المحتوى...</div>
+        </div>
+      </div>
+
+      <div class="split-grid" style="margin-bottom:1.5rem;">
+        <div class="card">
+          <h3 id="service-form-title">إضافة خدمة جديدة</h3>
+          <form id="service-form">
+            <input type="hidden" id="service-id">
+            <div class="form-group">
+              <label for="service-title">عنوان الخدمة</label>
+              <input type="text" id="service-title" class="form-control" required minlength="2" maxlength="150">
+            </div>
+            <div class="form-group">
+              <label for="service-description">وصف الخدمة</label>
+              <textarea id="service-description" class="form-control" required minlength="5" maxlength="2000"></textarea>
+            </div>
+            <div class="action-row">
+              <button type="submit" class="btn btn-primary">حفظ الخدمة</button>
+              <button type="button" id="service-cancel-btn" class="btn btn-outline" style="display:none;">إلغاء التعديل</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>قائمة الخدمات الحالية</h3>
+          <div id="admin-services-list"></div>
+        </div>
+      </div>
+
+      <div class="split-grid">
+        <div class="card">
+          <h3 id="step-form-title">إضافة خطوة عمل</h3>
+          <form id="step-form">
+            <input type="hidden" id="step-id">
+            <div class="form-group">
+              <label for="step-title">عنوان الخطوة</label>
+              <input type="text" id="step-title" class="form-control" required minlength="2" maxlength="150">
+            </div>
+            <div class="form-group">
+              <label for="step-order">ترتيب العرض</label>
+              <input type="number" id="step-order" class="form-control" required min="1" value="1">
+            </div>
+            <div class="form-group">
+              <label for="step-description">وصف الخطوة</label>
+              <textarea id="step-description" class="form-control" required minlength="5" maxlength="2000"></textarea>
+            </div>
+            <div class="action-row">
+              <button type="submit" class="btn btn-primary">حفظ الخطوة</button>
+              <button type="button" id="step-cancel-btn" class="btn btn-outline" style="display:none;">إلغاء التعديل</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>خطوات العمل الحالية</h3>
+          <div id="admin-steps-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 4: Departments, Team Members, Success Stories -->
+    <section id="tab-cms-org" class="tab-panel">
+      <div class="split-grid" style="margin-bottom:1.5rem;">
+        <div class="card">
+          <h3 id="dept-form-title">إضافة قسم جديد</h3>
+          <form id="dept-form">
+            <input type="hidden" id="dept-id">
+            <div class="form-group">
+              <label for="dept-name">اسم القسم</label>
+              <input type="text" id="dept-name" class="form-control" required minlength="2" maxlength="150">
+            </div>
+            <div class="form-group">
+              <label for="dept-description">وصف القسم</label>
+              <textarea id="dept-description" class="form-control" required minlength="5" maxlength="2000"></textarea>
+            </div>
+            <div class="action-row">
+              <button type="submit" class="btn btn-primary">حفظ القسم</button>
+              <button type="button" id="dept-cancel-btn" class="btn btn-outline" style="display:none;">إلغاء التعديل</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>الأقسام الحالية</h3>
+          <div id="admin-depts-list"></div>
+        </div>
+      </div>
+
+      <div class="split-grid" style="margin-bottom:1.5rem;">
+        <div class="card">
+          <h3 id="member-form-title">إضافة عضو فريق</h3>
+          <form id="member-form">
+            <input type="hidden" id="member-id">
+            <div class="form-group">
+              <label for="member-name">اسم العضو</label>
+              <input type="text" id="member-name" class="form-control" required minlength="2" maxlength="120">
+            </div>
+            <div class="form-group">
+              <label for="member-position">المسمى الوظيفي</label>
+              <input type="text" id="member-position" class="form-control" required minlength="2" maxlength="120">
+            </div>
+            <div class="form-group">
+              <label for="member-dept">القسم</label>
+              <select id="member-dept" class="form-control" required></select>
+            </div>
+            <div class="action-row">
+              <button type="submit" class="btn btn-primary">حفظ العضو</button>
+              <button type="button" id="member-cancel-btn" class="btn btn-outline" style="display:none;">إلغاء التعديل</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>أعضاء الفريق الحاليون</h3>
+          <div id="admin-members-list"></div>
+        </div>
+      </div>
+
+      <div class="split-grid">
+        <div class="card">
+          <h3 id="story-form-title">إضافة قصة نجاح</h3>
+          <form id="story-form">
+            <input type="hidden" id="story-id">
+            <div class="form-group">
+              <label for="story-title">عنوان القصة</label>
+              <input type="text" id="story-title" class="form-control" required minlength="2" maxlength="200">
+            </div>
+            <div class="form-group">
+              <label for="story-description">تفاصيل القصة</label>
+              <textarea id="story-description" class="form-control" required minlength="10" maxlength="3000"></textarea>
+            </div>
+            <div class="action-row">
+              <button type="submit" class="btn btn-primary">حفظ القصة</button>
+              <button type="button" id="story-cancel-btn" class="btn btn-outline" style="display:none;">إلغاء التعديل</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>قصص النجاح المنشورة</h3>
+          <div id="admin-stories-list"></div>
+          <div id="admin-stories-pagination"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 5: Contact Settings -->
+    <section id="tab-contact" class="tab-panel">
+      <div class="card form-card" style="max-width:740px;">
+        <h3>إدارة بيانات التواصل وقنوات الاتصال</h3>
+        <form id="contact-settings-form">
+          <div class="form-group">
+            <label for="contact-phones">أرقام الهاتف (رقم في كل سطر)</label>
+            <textarea id="contact-phones" class="form-control ltr" placeholder="+201000000001"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="contact-whatsapp">أرقام الواتساب (رقم في كل سطر)</label>
+            <textarea id="contact-whatsapp" class="form-control ltr" placeholder="+201000000002"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="contact-emails">عناوين البريد الإلكتروني (بريد في كل سطر)</label>
+            <textarea id="contact-emails" class="form-control ltr" placeholder="contact@seu-unit.example"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label>روابط التواصل الاجتماعي</label>
+            <div id="social-links-rows" class="grid" style="gap:0.65rem; margin-bottom:0.65rem;"></div>
+            <button type="button" id="add-social-link-btn" class="btn btn-outline btn-sm">إضافة رابط تواصل</button>
+          </div>
+
+          <button type="submit" class="btn btn-primary">حفظ بيانات التواصل</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Tab 6: Change Admin Password -->
+    <section id="tab-password" class="tab-panel">
+      <div class="card form-card">
+        <h3>تغيير كلمة المرور</h3>
+        <p>بعد تغيير كلمة المرور سيتم إنهاء جلساتك الحالية وإعادة توجيهك لتسجيل الدخول بكلمة المرور الجديدة.</p>
+        <div id="admin-password-alert"></div>
+        <form id="admin-password-form">
+          <div class="form-group">
+            <label for="current-password">كلمة المرور الحالية</label>
+            <input type="password" id="current-password" class="form-control ltr" required autocomplete="current-password">
+          </div>
+
+          <div class="form-group">
+            <label for="new-password">كلمة المرور الجديدة</label>
+            <input type="password" id="new-password" class="form-control ltr" required minlength="8" autocomplete="new-password">
+            <span class="form-hint">8 أحرف على الأقل وتشمل حرفًا كبيرًا وحرفًا صغيرًا ورقمًا، ومختلفة عن الحالية.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="confirm-new-password">تأكيد كلمة المرور الجديدة</label>
+            <input type="password" id="confirm-new-password" class="form-control ltr" required minlength="8" autocomplete="new-password">
+          </div>
+
+          <button type="submit" id="admin-password-btn" class="btn btn-primary">تحديث كلمة المرور</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Request Detail & Reply Modal for Admin -->
+  <div id="admin-request-modal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>تفاصيل ومتابعة طلب الاستشارة</h3>
+        <button type="button" id="close-admin-req-modal" class="btn btn-outline btn-sm">إغلاق</button>
+      </div>
+      <div id="admin-req-modal-alert"></div>
+      <div id="admin-req-modal-details"></div>
+
+      <form id="admin-req-status-form" style="margin-top:1rem; padding-top:1rem; border-top:1px solid var(--border);">
+        <div class="form-group">
+          <label for="admin-req-modal-status">تحديث الحالة</label>
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <select id="admin-req-modal-status" class="form-control" style="flex:1;">
+              <option value="pending">قيد الانتظار</option>
+              <option value="in_progress">قيد المعالجة</option>
+              <option value="replied">تم الرد</option>
+              <option value="closed">مغلق</option>
+            </select>
+            <button type="submit" class="btn btn-outline">حفظ الحالة</button>
+          </div>
+        </div>
+      </form>
+
+      <form id="admin-req-response-form" style="margin-top:0.75rem;">
+        <div class="form-group">
+          <label for="admin-req-modal-response">الرد على الطلب</label>
+          <textarea id="admin-req-modal-response" class="form-control" required minlength="2" maxlength="5000"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">حفظ الرد</button>
+      </form>
+    </div>
+  </div>
+
+  <footer id="site-footer"></footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/layout.js"></script>
+  <script src="/js/pagination.js"></script>
+  <script src="/js/admin-dashboard.js"></script>
+</body>
+</html>

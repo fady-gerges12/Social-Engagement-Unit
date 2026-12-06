@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تسجيل الدخول – وحدة المشاركة المجتمعية</title>
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="stylesheet" href="/css/components.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <h1>تسجيل الدخول</h1>
+        <p>سجّل دخولك للوصول إلى طلب الاستشارة أو لوحة التحكم الخاصة بك.</p>
+      </div>
+    </section>
+
+    <section class="container section">
+      <div class="card form-card">
+        <div id="auth-alert"></div>
+
+        <form id="login-form">
+          <div class="form-group">
+            <label for="email">البريد الإلكتروني</label>
+            <input type="email" id="email" name="email" class="form-control ltr" required autocomplete="email" placeholder="name@example.com">
+          </div>
+
+          <div class="form-group">
+            <label for="password">كلمة المرور</label>
+            <input type="password" id="password" name="password" class="form-control ltr" required autocomplete="current-password">
+          </div>
+
+          <button type="submit" id="login-submit-btn" class="btn btn-primary" style="width:100%;">تسجيل الدخول</button>
+        </form>
+
+        <p style="margin-top:1.2rem; margin-bottom:0; text-align:center;">
+          ليس لديك حساب؟ <a href="/auth/register.html">إنشاء حساب عميل جديد</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/layout.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>

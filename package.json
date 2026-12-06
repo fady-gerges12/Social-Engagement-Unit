@@ -1,0 +1,19 @@
+{
+  "name": "social-engagement-unit",
+  "version": "1.0.0",
+  "description": "Social Engagement Unit – University-based Consulting Platform",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "seed": "node scripts/seed.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "connect-mongo": "^5.1.0",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-session": "^1.18.1",
+    "mongoose": "^8.9.5",
+    "nodemailer": "^6.10.0"
+  }
+}

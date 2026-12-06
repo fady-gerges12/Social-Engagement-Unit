@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة تحكم الموظف – وحدة المشاركة المجتمعية</title>
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="container dashboard-layout">
+    <div class="dashboard-header">
+      <div>
+        <h1>لوحة تحكم الموظف</h1>
+        <p style="margin:0; color:var(--text-muted);">مراجعة طلبات الاستشارة، الرد على العملاء، وتحديث الحالات</p>
+      </div>
+    </div>
+
+    <div id="employee-alert"></div>
+
+    <form id="employee-filter-form" class="filter-bar">
+      <div class="form-group">
+        <label for="emp-status-filter">حالة الطلب</label>
+        <select id="emp-status-filter" class="form-control">
+          <option value="">جميع الحالات</option>
+          <option value="pending">قيد الانتظار</option>
+          <option value="in_progress">قيد المعالجة</option>
+          <option value="replied">تم الرد</option>
+          <option value="closed">مغلق</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="emp-search-input">بحث (اسم الشركة أو المجال)</label>
+        <input type="text" id="emp-search-input" class="form-control" placeholder="ابحث باسم الشركة أو المجال...">
+      </div>
+
+      <div class="action-row">
+        <button type="submit" class="btn btn-primary">تطبيق</button>
+        <button type="button" id="emp-reset-btn" class="btn btn-outline">إعادة ضبط</button>
+      </div>
+    </form>
+
+    <div id="employee-requests-container">
+      <div class="loading-state">جاري تحميل طلبات الاستشارة...</div>
+    </div>
+
+    <div id="employee-pagination"></div>
+  </main>
+
+  <div id="employee-modal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>معالجة طلب الاستشارة</h3>
+        <button type="button" id="close-emp-modal" class="btn btn-outline btn-sm">إغلاق</button>
+      </div>
+      <div id="emp-modal-alert"></div>
+      <div id="emp-modal-details"></div>
+
+      <form id="emp-status-form" style="margin-top:1rem; padding-top:1rem; border-top:1px solid var(--border);">
+        <div class="form-group">
+          <label for="emp-modal-status">تحديث حالة الطلب</label>
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <select id="emp-modal-status" class="form-control" style="flex:1;">
+              <option value="pending">قيد الانتظار</option>
+              <option value="in_progress">قيد المعالجة</option>
+              <option value="replied">تم الرد</option>
+              <option value="closed">مغلق</option>
+            </select>
+            <button type="submit" id="emp-save-status-btn" class="btn btn-outline">حفظ الحالة</button>
+          </div>
+        </div>
+      </form>
+
+      <form id="emp-response-form" style="margin-top:0.75rem;">
+        <div class="form-group">
+          <label for="emp-modal-response">رد الموظف للعميل</label>
+          <textarea id="emp-modal-response" class="form-control" required minlength="2" maxlength="5000" placeholder="اكتب التوصيات والرد الاستشاري للعميل..."></textarea>
+        </div>
+        <button type="submit" id="emp-save-response-btn" class="btn btn-primary">حفظ الرد</button>
+      </form>
+    </div>
+  </div>
+
+  <footer id="site-footer"></footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/layout.js"></script>
+  <script src="/js/pagination.js"></script>
+  <script src="/js/employee-dashboard.js"></script>
+</body>
+</html>
